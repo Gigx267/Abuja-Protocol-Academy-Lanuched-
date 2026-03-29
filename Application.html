@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Enrolment | Abuja Protocol Academy</title>
+    <link rel="icon" href="logo.jpg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #E5E5E5;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .form-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            filter: brightness(0.25) grayscale(0.6);
+        }
+
+        .form-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* NAVIGATION (matching homepage) */
+        .header-nav {
+            position: sticky;
+            top: 25px;
+            z-index: 1000;
+            margin-bottom: 40px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(25px);
+            border-radius: 100px;
+            padding: 10px 15px 10px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFF;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #a4a1a1;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-link-item {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .nav-link-item:hover {
+            color: #a4a1a1;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 22px;
+            height: 1.5px;
+            background: #a4a1a1;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(5, 5, 5, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.6s;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-link-item {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: translateY(7.5px) rotate(45deg);
+            }
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: translateY(-7.5px) rotate(-45deg);
+            }
+        }
+
+        /* FORM STYLES */
+        .form-hero {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .form-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .gold-text {
+            color: #a4a1a1;
+        }
+
+        .enrollment-card {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 80px;
+            transition: all 0.3s;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #a4a1a1;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: #E5E5E5;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #a4a1a1;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 30px 0 20px;
+            border-left: 3px solid #a4a1a1;
+            padding-left: 15px;
+        }
+
+        .notice-box {
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 4px solid #a4a1a1;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+
+        .notice-box i {
+            color: #a4a1a1;
+            margin-right: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: #a4a1a1;
+        }
+
+        .btn-submit {
+            background: transparent;
+            border: 1.5px solid #a4a1a1;
+            color: #a4a1a1;
+            padding: 16px 42px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-submit:hover {
+            background: #a4a1a1;
+            color: #000;
+        }
+
+        .inline-icon {
+            margin-right: 8px;
+            color: #a4a1a1;
+        }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            color: #555;
+            font-family: 'Space Mono';
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .enrollment-card {
+                padding: 25px;
+            }
+            .checkbox-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-bg">
+    <img src="logo.jpg" alt="Diplomacy Background">
+</div>
+
+<div class="container">
+    <header class="header-nav">
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="APA Logo">
+                </div>
+                <span>ABUJA PROTOCOL ACADEMY</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="index.html" class="nav-link-item">HOME</a></li>
+                <li><a href="about.html" class="nav-link-item">ABOUT</a></li>
+                <li><a href="programs.html" class="nav-link-item">PROGRAMS</a></li>
+                <li><a href="mission.html" class="nav-link-item">MISSION</a></li>
+                <li><a href="Apply.html" class="nav-link-item">HOW TO APPLY</a></li>
+                <li><a href="instructor.html" class="nav-link-item">INSTRUCTORS</a></li>
+                <li><a href="contact.html" class="nav-link-item">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="form-hero">
+        <span class="gold-text" style="font-family: 'Space Mono';">✦ SECURE YOUR SEAT ✦</span>
+        <h1>Enrollment & <span class="gold-text">Application</span></h1>
+        <p style="max-width: 700px; margin: 15px auto 0; color: #BBB;">Join the ranks of Africa’s most refined professionals. Fill in the form below to begin your journey with Abuja Protocol Academy.</p>
+    </div>
+
+    <!-- ENROLLMENT FORM - FORMSPREE ACTION (replace with your Formspree endpoint) -->
+    <div class="enrollment-card">
+        <form action="https://formspree.io/f/maqlejle" method="POST" id="enrollmentForm">
+            <!-- hidden honeypot spam prevention (optional) -->
+            <input type="text" name="_gotcha" style="display:none">
+            
+            <div class="form-grid">
+                <!-- 1. Full Name -->
+                <div class="form-group">
+                    <label><i class="fas fa-user inline-icon"></i> Full Name *</label>
+                    <input type="text" name="fullname" placeholder="First and Last Name" required>
+                </div>
+                <!-- 2. Email -->
+                <div class="form-group">
+                    <label><i class="fas fa-envelope inline-icon"></i> Email Address *</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <!-- 3. Phone Number -->
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt inline-icon"></i> Phone Number *</label>
+                    <input type="tel" name="phone" placeholder="+234 XXX XXX XXXX" required>
+                </div>
+                <!-- 4. Current Organization -->
+                <div class="form-group">
+                    <label><i class="fas fa-building inline-icon"></i> Current Organization</label>
+                    <input type="text" name="organization" placeholder="e.g., Ministry of Foreign Affairs, Hilton Hotels, etc.">
+                </div>
+                <!-- 5. Primary Profession -->
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase inline-icon"></i> Primary Profession *</label>
+                    <input type="text" name="profession" placeholder="Diplomat, Corporate Executive, Hospitality Manager..." required>
+                </div>
+                <!-- 6. Current Job Title -->
+                <div class="form-group">
+                    <label><i class="fas fa-id-badge inline-icon"></i> Current Job Title *</label>
+                    <input type="text" name="job_title" placeholder="e.g., Protocol Officer, Head of Operations" required>
+                </div>
+                <!-- 7. Total Years of Experience -->
+                <div class="form-group">
+                    <label><i class="fas fa-chart-line inline-icon"></i> Total Years of Experience *</label>
+                    <input type="number" name="years_experience" placeholder="e.g., 5" required>
+                </div>
+                <!-- 8. Educational Background Dropdown -->
+                <div class="form-group">
+                    <label><i class="fas fa-graduation-cap inline-icon"></i> Educational Background *</label>
+                    <select name="education" required>
+                        <option value="" disabled selected>Select highest qualification</option>
+                        <option value="High School Diploma">High School Diploma / SSCE</option>
+                        <option value="Bachelor's Degree">Bachelor's Degree</option>
+                        <option value="Master's Degree">Master's Degree</option>
+                        <option value="Doctorate (PhD)">Doctorate (PhD)</option>
+                        <option value="Professional Certification">Professional Certification</option>
+                        <option value="Diploma">Diploma / HND</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <!-- 9. Program Choice -->
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt inline-icon"></i> Program Choice *</label>
+                    <select name="program_choice" required>
+                        <option value="" disabled selected>Select a program</option>
+                        <option value="Certificate in Protocol & Etiquette">Certificate in Protocol & Etiquette (4-8 weeks)</option>
+                        <option value="Diploma in Protocol & Event Management">Diploma in Protocol & Event Management (8 weeks)</option>
+                        <option value="Youth Protocol Program">Youth Protocol Program (1 week intensive)</option>
+                        <option value="Crisis Management Workshop">Crisis Management Workshop (2-5 days)</option>
+                        <option value="Executive Upskilling (VIP Handling)">Executive Upskilling (VIP Handling)</option>
+                        <option value="Hospitality Elite Course">Hospitality Elite Course</option>
+                        <option value="Government Solutions Training">Government Solutions Training</option>
+                        <option value="Custom/Corporate Training">Custom / Corporate Training (Bespoke)</option>
+                        <option value="Cabin Crew Workshop">Cabin Crew Workshop</option>
+                    </select>
+                </div>
+                
+                <!-- 10. Additional creative questions: Leadership experience & language proficiency -->
+                <div class="form-group">
+                    <label><i class="fas fa-language inline-icon"></i> Languages Spoken (besides English)</label>
+                    <input type="text" name="languages" placeholder="e.g., French, Arabic, Yoruba, Hausa">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-medal inline-icon"></i> Previous Leadership / Protocol Experience</label>
+                    <textarea name="leadership_exp" rows="2" placeholder="Briefly describe any prior experience in diplomacy, events, or leadership roles..."></textarea>
+                </div>
+
+                <!-- 11. Motivation / Why APA? (expanded) -->
+                <div class="form-group full-width">
+                    <label><i class="fas fa-pen-fancy inline-icon"></i> Why do you wish to join Abuja Protocol Academy? *</label>
+                    <textarea name="motivation" rows="3" placeholder="Share your motivation, career goals, and what you hope to achieve..." required></textarea>
+                </div>
+            </div>
+
+            <!-- BULK / CORPORATE TRAINING OPTION + DIRECT CONTACT -->
+            <div class="section-title">Special Enquiry Options</div>
+            <div class="checkbox-group full-width" style="margin-bottom: 20px;">
+                <div class="checkbox-item">
+                    <input type="checkbox" name="bulk_training" value="Yes" id="bulkCheck">
+                    <label for="bulkCheck">My organization is interested in BULK / GROUP training (5+ participants)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="specific_request" value="Yes" id="specificReq">
+                    <label for="specificReq">I have a specific custom request / tailored curriculum</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="contact_direct" value="Yes" id="directContact">
+                    <label for="directContact">I would like to be contacted directly for a consultation</label>
+                </div>
+            </div>
+
+            <div class="form-group full-width" id="customRequestField" style="display: none;">
+                <label>Please describe your specific training needs / request</label>
+                <textarea name="custom_request_details" rows="2" placeholder="Outline your organization's goals, preferred format, or special focus..."></textarea>
+            </div>
+
+            <!-- DOCUMENTS INFO SECTION -->
+            <div class="notice-box">
+                <i class="fas fa-folder-open"></i> <strong>Post-submission document checklist</strong><br>
+                After completing this form, you will receive a confirmation email with instructions to submit the following documents (if applicable) to complete your application:
+                <ul style="margin-top: 12px; margin-left: 25px; font-size: 0.8rem;">
+                    <li>✓ Government-issued ID (International Passport, Driver’s License, or National ID)</li>
+                    <li>✓ Professional CV / Resume</li>
+                    <li>✓ Passport-sized photograph (recent)</li>
+                    <li>✓ Letter of Motivation (recommended, but not mandatory)</li>
+                </ul>
+                <p style="margin-top: 12px; font-size: 0.75rem; color: #aaa;"><i class="fas fa-info-circle"></i> For bulk / corporate applications, a designated account manager will reach out within 2 business days.</p>
+            </div>
+
+            <!-- additional question: how did you hear about us? -->
+            <div class="form-group full-width">
+                <label><i class="fas fa-chart-simple inline-icon"></i> How did you hear about Abuja Protocol Academy?</label>
+                <select name="referral_source">
+                    <option value="">Select an option</option>
+                    <option value="Social Media">Social Media (Instagram, LinkedIn, etc.)</option>
+                    <option value="Search Engine">Google / Search Engine</option>
+                    <option value="Colleague/Referral">Colleague / Referral</option>
+                    <option value="Event/Workshop">Event or Workshop</option>
+                    <option value="Email Newsletter">Email Newsletter</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Agreement + Privacy -->
+            <div class="checkbox-item full-width" style="margin: 20px 0;">
+                <input type="checkbox" name="consent" required id="consentCheck">
+                <label for="consentCheck">I confirm that the information provided is accurate and consent to Abuja Protocol Academy processing my data for enrollment and communication purposes. *</label>
+            </div>
+
+            <div style="text-align: center;">
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> SUBMIT APPLICATION</button>
+            </div>
+            <p style="font-size: 0.65rem; text-align: center; margin-top: 20px; color: #777;">By submitting, you agree to our privacy policy. Your information is secured.</p>
+        </form>
+    </div>
+
+    <footer>
+        <div>© 2026 ABUJA PROTOCOL ACADEMY</div>
+        <div style="color: #a4a1a1;">APA-2026 // DIPLOMATIC EXCELLENCE</div>
+    </footer>
+</div>
+
+<script>
+    // Mobile menu toggle (consistent with homepage)
+    const menuToggle = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navList.classList.toggle('active');
+        });
+    }
+    // Close mobile nav when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (menuToggle && navList) {
+                menuToggle.classList.remove('active');
+                navList.classList.remove('active');
+            }
+        });
+    });
+
+    // Sticky navbar effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+    });
+
+    // Show/hide custom request textarea based on specific request checkbox
+    const specificReqCheck = document.getElementById('specificReq');
+    const customField = document.getElementById('customRequestField');
+    if (specificReqCheck) {
+        specificReqCheck.addEventListener('change', function() {
+            if (this.checked) {
+                customField.style.display = 'flex';
+            } else {
+                customField.style.display = 'none';
+            }
+        });
+    }
+
+    // Optionally if bulk training selected we could show extra field but we keep it minimal
+    // Formspree redirection handling: the form uses standard POST. You can add custom thank-you message via redirect.
+    const form = document.getElementById('enrollmentForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Since Formspree handles submission, we don't prevent default.
+            // But we show a friendly loader message (optional)
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+            submitBtn.disabled = true;
+            // Note: After submission Formspree redirects to its own thank-you page.
+            // You can change redirect by adding <input type="hidden" name="_redirect" value="your-thankyou.html">
+            // To be safe, we add a hidden redirect field dynamically if needed.
+            let redirectInput = form.querySelector('input[name="_redirect"]');
+            if (!redirectInput) {
+                redirectInput = document.createElement('input');
+                redirectInput.type = 'hidden';
+                redirectInput.name = '_redirect';
+                redirectInput.value = window.location.origin + '/thankyou.html'; // adjust if thankyou page exists
+                form.appendChild(redirectInput);
+            }
+            // optional: allow after submit to restore but form will navigate away.
+            setTimeout(() => {
+                // not needed due to redirect
+            }, 500);
+        });
+    }
+
+    // Additional form validation improvement: ensure years of experience is numeric positive
+    const expInput = document.querySelector('input[name="years_experience"]');
+    if (expInput) {
+        expInput.addEventListener('input', function() {
+            if (this.value < 0) this.value = 0;
+        });
+    }
+</script>
+<!-- NOTE: Replace YOUR_FORM_ID in action="https://formspree.io/f/YOUR_FORM_ID" with actual Formspree endpoint -->
+</body>
+</html>

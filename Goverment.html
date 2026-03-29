@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Abuja Protocol Academy | Government Solutions | Diplomatic Excellence</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --black: #000000;
+            --near-black: #080808;
+            --dark-grey: #121212;
+            --gold: #a4a1a1;
+            --gold-muted: rgba(212, 175, 55, 0.2);
+            --soft-white: #E5E5E5;
+            --transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--black);
+            color: var(--soft-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -1;
+            filter: brightness(0.3) grayscale(0.4);
+        }
+        
+        .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, var(--black) 95%);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+
+        /* --- NAVIGATION --- */
+        .header-nav { position: sticky; top: 25px; z-index: 1000; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(25px);
+            border-radius: 100px;
+            padding: 10px 15px 10px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled { background: rgba(0, 0, 0, 0.95); border-color: var(--gold-muted); transform: scale(0.98); }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFF;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            z-index: 1101;
+        }
+
+        .logo-icon { width: 32px; height: 32px; background: var(--gold); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; align-items: center; justify-content: center; color: black; font-size: 0.8rem; }
+        .logo-icon img { max-width: 100%; height: auto; }
+
+        .nav-links { display: flex; list-style: none; gap: 5px; align-items: center; }
+        .nav-link-item {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-link-item:hover { color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #0F0F0F;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            min-width: 240px;
+            padding: 15px 0;
+            margin-top: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+        @media (min-width: 769px) {
+            .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        }
+        .dropdown-menu a { display: block; padding: 12px 25px; color: #AAA; text-decoration: none; font-size: 0.7rem; transition: 0.3s; }
+        .dropdown-menu a:hover { color: var(--gold); background: rgba(212, 175, 55, 0.05); padding-left: 30px; }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1101; padding: 10px; }
+        .bar { width: 22px; height: 1.5px; background: var(--gold); transition: var(--transition); }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 100%; height: 100vh;
+                background: rgba(5, 5, 5, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-link-item { font-size: 1.1rem; padding: 15px; }
+            .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; display: none; background: transparent; border: none; box-shadow: none; padding: 0; margin-top: 0; width: 100%; }
+            .dropdown-menu.mobile-open { display: block; }
+            .menu-toggle.active .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+            .menu-toggle.active .bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        }
+
+        /* page specific */
+        .hero-section { padding: 120px 0 60px; max-width: 900px; }
+        .section-tag { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); display: inline-block; margin-bottom: 20px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+        .gold-text { color: var(--gold); }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 40px; margin: 50px 0; }
+        .info-card { background: rgba(18,18,18,0.7); border-left: 3px solid var(--gold); padding: 28px; border-radius: 16px; backdrop-filter: blur(4px); transition: var(--transition); }
+        .info-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .info-card h3 { font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; }
+        .info-card p, .info-card li { color: #CCC; font-size: 0.85rem; line-height: 1.6; }
+        .learning-list { list-style: none; margin-top: 15px; }
+        .learning-list li { margin-bottom: 12px; display: flex; gap: 12px; align-items: baseline; }
+        .learning-list li i { color: var(--gold); font-size: 0.7rem; margin-top: 4px; min-width: 20px; }
+        
+        .image-showcase { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin: 50px 0; }
+        .showcase-img { border-radius: 20px; overflow: hidden; height: 220px; }
+        .showcase-img img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); filter: brightness(0.75); }
+        .showcase-img:hover img { filter: brightness(1); transform: scale(1.03); }
+        
+        .week-timeline { background: var(--dark-grey); border-radius: 28px; padding: 35px; margin: 50px 0; border: 1px solid rgba(255,255,255,0.05); }
+        .week-item { display: flex; gap: 20px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .week-number { min-width: 85px; font-family: 'Space Mono'; font-weight: 700; color: var(--gold); font-size: 1rem; letter-spacing: 1px; }
+        .week-content h4 { font-size: 1rem; margin-bottom: 8px; font-weight: 700; }
+        .week-content p { font-size: 0.8rem; color: #AAA; line-height: 1.5; }
+        
+        .badge-duration { background: rgba(212,175,55,0.2); display: inline-block; padding: 5px 14px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; margin-top: 10px; }
+        .two-col-split { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin: 50px 0; background: var(--dark-grey); border-radius: 28px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); }
+        .cta-block { text-align: center; margin: 60px 0 40px; background: linear-gradient(145deg, #0e0e0e, #050505); border-radius: 40px; padding: 50px 30px; border: 1px solid rgba(212,175,55,0.2); }
+        .btn-outline { display: inline-block; padding: 12px 32px; border: 1.5px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; transition: 0.3s; margin-top: 20px; font-weight: 700; }
+        .btn-outline:hover { background: var(--gold); color: black; }
+        footer { padding: 40px 0; border-top: 1px solid #222; display: flex; justify-content: space-between; font-size: 0.6rem; color: #555; font-family: 'Space Mono'; margin-top: 40px; }
+        
+        @media (max-width: 768px) { .info-grid, .two-col-split { grid-template-columns: 1fr; } .image-showcase { grid-template-columns: 1fr; } .week-item { flex-direction: column; gap: 8px; } .week-number { min-width: auto; } }
+        
+        .feature-highlight { background: rgba(212,175,55,0.05); border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid rgba(212,175,55,0.2); }
+        .modules-grid { display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0; }
+        .module-tag { background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.25); padding: 8px 20px; border-radius: 50px; font-size: 0.7rem; font-weight: 500; }
+    </style>
+</head>
+<body>
+<div class="hero-bg">
+    <img src="https://i.pinimg.com/1200x/8b/b9/50/8bb9500de55acb00b185ce9a0242e4b4.jpg " alt="Government protocol backdrop">
+</div>
+
+<div class="container">
+    <header class="header-nav">
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="logo.jpg" alt="APA Logo"></div>
+                <span>ABUJA PROTOCOL ACADEMY</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="index.html" class="nav-link-item">HOME</a></li>
+                <li><a href="about.html" class="nav-link-item">ABOUT</a></li>
+                <li class="has-dropdown">
+                    <a href="programs.html" class="nav-link-item" id="programs-toggle">PROGRAMS <i class="fas fa-chevron-down" style="font-size: 0.5rem;"></i></a>
+                    <div class="dropdown-menu" id="programs-dropdown">
+                        <a href="Goverment.html">Government Solutions</a>
+                        <a href="Hospitality.html">Hospitality Elite</a>
+                        <a href="Crisis.html">Crisis Management</a>
+                        <a href="Executive.html">Executive Upskilling</a>
+                        <a href="YouthProtocol.html">Youth Protocol</a>
+                        <a href="CabinCrew.html">Cabin Crew Workshop</a>
+                    </div>
+                </li>
+                   <li><a href="mission.html" class="nav-link-item">MISSION</a></li>
+                <li><a href="Apply.html" class="nav-link-item">  HOW TO APPLY  </a></li>
+                <li><a href="instructor.html" class="nav-link-item">  INSTRUCTORS </a></li>
+                <li><a href="contact.html" class="nav-link-item cta-nav">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <span class="section-tag">✦ DIPLOMATIC EXCELLENCE ✦</span>
+        <h1>Government Solutions: <span class="gold-text">Protocol Officer</span> Development Program</h1>
+        <p style="color:#BBB; font-size:1rem; line-height:1.6;">An intensive 8-week curriculum designed to develop well-rounded protocol officers equipped to serve in government, diplomatic missions, and corporate environments. Combining theory, practical exercises, and real-world case studies.</p>
+        <a href="#enquire" class="btn-outline" style="margin-top:25px;">✦ DOWNLOAD PROGRAM BROCHURE ✦</a>
+    </section>
+
+    <!-- image gallery -->
+    <div class="image-showcase">
+
+        <div class="showcase-img"><img src="https://i.pinimg.com/1200x/24/e6/51/24e6514fd55df2a25225a842baf46485.jpg " alt="Flag protocol ceremony"></div>
+
+    </div>
+
+    <!-- course overview and target audience -->
+    <div class="info-grid">
+        <div class="info-card">
+            <h3><i class="fas fa-landmark"></i> Course Overview</h3>
+            <p>This comprehensive program is designed to develop well-rounded protocol officers equipped to serve in government, diplomatic, and corporate environments. Each week features a focused, interactive session combining theory, practical exercises, and real-world case studies. Participants gain mastery in diplomatic etiquette, cross-cultural awareness, VIP management, and crisis preparedness.</p>
+            <div class="badge-duration"><i class="fas fa-calendar-week"></i> 8 Weeks | Interactive Workshops | Capstone Project</div>
+        </div>
+        <div class="info-card">
+            <h3><i class="fas fa-users"></i> Who Should Attend?</h3>
+            <ul class="learning-list">
+                <li><i class="fas fa-check-circle"></i> Protocol officers (current and aspiring)</li>
+                <li><i class="fas fa-check-circle"></i> Executive assistants and administrative professionals</li>
+                <li><i class="fas fa-check-circle"></i> Government and diplomatic staff</li>
+                <li><i class="fas fa-check-circle"></i> Event coordinators and managers</li>
+                <li><i class="fas fa-check-circle"></i> Foreign service officers and embassy personnel</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8-week curriculum timeline -->
+    <div class="week-timeline">
+        <h3 style="font-family:'Playfair Display'; margin-bottom: 25px; text-align: center;">✦ 8-Week Curriculum Structure ✦</h3>
+        
+        <div class="week-item"><div class="week-number">Week 1</div><div class="week-content"><h4>Foundations of Protocol</h4><p>Introduction to protocol: definitions, history, and importance • The role of protocol in government, business, and diplomacy • Ethics and professional standards for protocol officers</p></div></div>
+        <div class="week-item"><div class="week-number">Week 2</div><div class="week-content"><h4>Communication & Etiquette</h4><p>Verbal and non-verbal communication skills • Business and diplomatic etiquette • Writing official correspondence and invitations • Mastering the art of diplomatic language</p></div></div>
+        <div class="week-item"><div class="week-number">Week 3</div><div class="week-content"><h4>Cross-Cultural Awareness</h4><p>Understanding cultural differences in protocol • Managing international guests and dignitaries • Cultural sensitivity and avoiding protocol blunders • Navigating diverse diplomatic traditions</p></div></div>
+        <div class="week-item"><div class="week-number">Week 4</div><div class="week-content"><h4>Event Planning & VIP Management</h4><p>Planning official events and ceremonies • VIP and dignitary handling procedures • Seating arrangements, flag protocols, and order of precedence • Protocol for state banquets and official functions</p></div></div>
+        <div class="week-item"><div class="week-number">Week 5</div><div class="week-content"><h4>Risk Assessment & Crisis Preparedness</h4><p>Identifying and assessing protocol-related risks • Developing crisis prevention strategies • Building a crisis-ready protocol team • Threat assessment for high-profile events</p></div></div>
+        <div class="week-item"><div class="week-number">Week 6</div><div class="week-content"><h4>Emergency Response & Crisis Management</h4><p>Creating emergency response plans for protocol events • Roles and responsibilities during emergencies • Crisis communication and coordination with authorities • Post-incident analysis and reporting</p></div></div>
+        <div class="week-item"><div class="week-number">Week 7</div><div class="week-content"><h4>Professional Image & Representation</h4><p>Personal branding and professional image • Phone, email, and digital etiquette • Representing your organisation at high-level events • Building executive presence and gravitas</p></div></div>
+        <div class="week-item"><div class="week-number">Week 8</div><div class="week-content"><h4>Capstone Project & Assessment</h4><p>Development and presentation of a protocol/event management plan • Case study analysis and group discussion • Final assessment and feedback • Course review and certification ceremony</p></div></div>
+    </div>
+
+    <!-- course features & methodology -->
+    <div class="two-col-split">
+        <div>
+            <h3><i class="fas fa-star-of-life"></i> Course Features</h3>
+            <ul class="learning-list">
+                <li><i class="fas fa-check"></i> Interactive workshops and simulations</li>
+                <li><i class="fas fa-check"></i> Guest lectures from experienced protocol professionals</li>
+                <li><i class="fas fa-check"></i> Practical assignments and real-world scenarios</li>
+                <li><i class="fas fa-check"></i> Certification upon successful completion</li>
+                <li><i class="fas fa-check"></i> Access to alumni network of government protocol officers</li>
+            </ul>
+        </div>
+        <div>
+            <h3><i class="fas fa-chalkboard-user"></i> Learning Methodology</h3>
+            <p>Each session blends theoretical foundations with hands-on application. Participants engage in:</p>
+            <ul class="learning-list">
+                <li><i class="fas fa-microphone-alt"></i> Simulated diplomatic receptions</li>
+                <li><i class="fas fa-flag"></i> Flag and precedence order exercises</li>
+                <li><i class="fas fa-envelope"></i> Official correspondence drafting workshops</li>
+                <li><i class="fas fa-handshake"></i> VIP arrival and departure simulations</li>
+                <li><i class="fas fa-chart-line"></i> Crisis communication drills</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- additional highlights: capstone, guest lectures -->
+    <div class="feature-highlight">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 25px;">
+            <div><i class="fas fa-trophy" style="font-size: 1.8rem; color: var(--gold);"></i><h4 style="margin: 10px 0;">Capstone Project</h4><p style="font-size:0.75rem;">Participants develop and present a comprehensive protocol/event management plan addressing a real-world government or diplomatic scenario, demonstrating mastery of all eight modules.</p></div>
+            <div><i class="fas fa-chalkboard" style="font-size: 1.8rem; color: var(--gold);"></i><h4 style="margin: 10px 0;">Expert Guest Lecturers</h4><p style="font-size:0.75rem;">Learn from former ambassadors, senior government protocol officers, and international relations experts who share field-tested insights and career guidance.</p></div>
+            <div><i class="fas fa-certificate" style="font-size: 1.8rem; color: var(--gold);"></i><h4 style="margin: 10px 0;">Industry-Recognized Certification</h4><p style="font-size:0.75rem;">Graduates receive a Certificate in Government Protocol & Diplomatic Practice, enhancing career prospects in civil service, foreign affairs, and corporate diplomacy.</p></div>
+        </div>
+    </div>
+
+    <!-- core competency tags -->
+    <div class="modules-grid">
+        <span class="module-tag">Diplomatic Etiquette</span>
+        <span class="module-tag">Order of Precedence</span>
+        <span class="module-tag">Flag Protocol</span>
+        <span class="module-tag">VIP Handling</span>
+        <span class="module-tag">Crisis Communication</span>
+        <span class="module-tag">Cross-Cultural Intelligence</span>
+        <span class="module-tag">Official Correspondence</span>
+        <span class="module-tag">Event Security</span>
+        <span class="module-tag">Executive Presence</span>
+    </div>
+
+    <!-- outcomes section -->
+    <div class="info-grid" style="margin-top: 20px;">
+        <div class="info-card">
+            <h3><i class="fas fa-graduation-cap"></i> Learning Outcomes</h3>
+            <ul class="learning-list">
+                <li><i class="fas fa-check-circle"></i> Master the principles of government and diplomatic protocol</li>
+                <li><i class="fas fa-check-circle"></i> Confidently manage VIPs and high-level international guests</li>
+                <li><i class="fas fa-check-circle"></i> Plan and execute official events with precision</li>
+                <li><i class="fas fa-check-circle"></i> Navigate cross-cultural diplomatic situations with sensitivity</li>
+                <li><i class="fas fa-check-circle"></i> Develop crisis-ready protocol teams and response strategies</li>
+                <li><i class="fas fa-check-circle"></i> Represent organizations with professionalism and authority</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3><i class="fas fa-building"></i> Custom Government Solutions</h3>
+            <p>For ministries, embassies, and government agencies requiring bespoke training, we offer tailored programs aligned with specific institutional protocols and operational requirements. Options include:</p>
+            <ul class="learning-list">
+                <li><i class="fas fa-check"></i> On-site training at your ministry or agency</li>
+                <li><i class="fas fa-check"></i> Condensed 4-week executive format</li>
+                <li><i class="fas fa-check"></i> Specialized modules (e.g., presidential protocol, foreign missions)</li>
+                <li><i class="fas fa-check"></i> Post-training mentoring and refresher sessions</li>
+            </ul>
+            <div class="badge-duration" style="margin-top:15px;">Contact our government liaison office for institutional rates and custom curricula</div>
+        </div>
+    </div>
+
+    <!-- CTA without prices -->
+    <div id="enquire" class="cta-block">
+        <i class="fas fa-flag-checkered" style="font-size: 2.2rem; color: var(--gold); margin-bottom: 15px;"></i>
+        <h2 style="font-family: 'Playfair Display'; font-size: 1.8rem;">Strengthen Your Protocol Capacity</h2>
+        <p style="max-width: 650px; margin: 15px auto; color:#BBB;">Equip your team with the highest standards of diplomatic and government protocol. Contact us to discuss program schedules, group enrollments, and custom government training solutions.</p>
+        <a href="contact.html" class="btn-outline" style="margin-top: 10px;">✦ INQUIRE ABOUT GOVERNMENT SOLUTIONS ✦</a>
+       
+        <p style="font-size: 0.65rem; color: #777; margin-top: 15px;">Government and institutional discounts available | Custom cohort scheduling for ministries and diplomatic missions</p>
+    </div>
+
+    <footer>
+        <div>© 2026 ABUJA PROTOCOL ACADEMY — Government & Diplomatic Training Division</div>
+        <div style="color: var(--gold)">PRECISION • INTEGRITY • DIPLOMACY</div>
+    </footer>
+</div>
+
+<script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-list');
+    const programsToggle = document.getElementById('programs-toggle');
+    const programsDropdown = document.getElementById('programs-dropdown');
+
+    window.addEventListener('scroll', () => { if (window.scrollY > 40) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+    menuToggle.addEventListener('click', () => { menuToggle.classList.toggle('active'); navLinks.classList.toggle('active'); });
+    programsToggle.addEventListener('click', (e) => { if (window.innerWidth <= 768) { e.preventDefault(); programsDropdown.classList.toggle('mobile-open'); } });
+    document.querySelectorAll('.nav-links a:not(#programs-toggle)').forEach(link => { link.addEventListener('click', () => { menuToggle.classList.remove('active'); navLinks.classList.remove('active'); programsDropdown.classList.remove('mobile-open'); }); });
+</script>
+</body>
+</html>
