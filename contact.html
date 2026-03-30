@@ -299,7 +299,7 @@
             text-decoration: none;
             font-size: 0.9rem;
             transition: 0.3s;
-            word-break: break-all;
+            word-break: break-word;
         }
         .detail-text a:hover {
             color: var(--gold);
@@ -376,6 +376,25 @@
             text-align: center;
         }
 
+        /* Map Section */
+        .map-wrapper {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 15px;
+            border: 1px solid rgba(201, 165, 44, 0.15);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        .map-frame {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 20px;
+            /* Filter makes the map look dark/luxury */
+            filter: invert(90%) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+        }
+
         /* Office Hours */
         .hours-section {
             background: rgba(18, 18, 18, 0.5);
@@ -429,6 +448,7 @@
             .contact-info, .contact-form-container { padding: 25px; }
             .contact-detail-card { gap: 15px; }
             .detail-text a { font-size: 0.8rem; }
+            .map-frame { height: 300px; }
         }
     </style>
 </head>
@@ -487,8 +507,19 @@
     <div class="contact-grid">
         <div class="contact-info">
             <h2 class="info-title">Reach <span style="color: var(--gold);">Us</span></h2>
-            <p class="info-sub">Our headquarters are located in Abuja, with a global network serving dignitaries and organizations worldwide.</p>
+            <p class="info-sub">Our headquarters are located in the heart of the capital, serving dignitaries and organizations worldwide.</p>
             
+            <div class="contact-detail-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="detail-text">
+                    <h3>OFFICE ADDRESS</h3>
+                    <p>3FPJ+RCF, Maitama, Abuja 904101</p>
+                    <p style="font-size: 0.7rem; margin-top: 5px; color: #777;">Federal Capital Territory, Nigeria</p>
+                </div>
+            </div>
+
             <div class="contact-detail-card">
                 <div class="contact-icon">
                     <i class="fas fa-envelope"></i>
@@ -546,12 +577,20 @@
         </div>
     </div>
 
+    <div class="map-wrapper">
+        <iframe 
+            class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.824246872583!2d7.491294814786968!3d9.083431693482753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0a4f5b5b5b5b%3A0x0!2zOcKwMDUnMDAuNCJOIDfCsDI5JzI4LjciRQ!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
     <div class="hours-section">
         <h4>OFFICE HOURS</h4>
         <div class="hours-grid">
-            <div class="hour-item"><span>Monday - Thursday:</span> 9:00 AM – 5:00 PM</div>
-            <div class="hour-item"><span>Friday:</span> 9:00 AM – 1:00 PM</div>
-            <div class="hour-item"><span>Saturday - Sunday:</span> Closed</div>
+            <div class="hour-item"><span>Monday - Friday :</span> 8:00 AM – 6:00 PM</div>
         </div>
     </div>
 
