@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meet the Founder | Abuja Protocol Academy</title>
+    <link rel="icon" href="logo.jpg" type="image/svg+xml">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --black: #000000;
+            --near-black: #080808;
+            --dark-grey: #121212;
+            --gold: #a4a1a1;
+            --gold-muted: rgba(212, 175, 55, 0.2);
+            --soft-white: #E5E5E5;
+            --transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--black);
+            color: var(--soft-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -1;
+            filter: brightness(0.3) grayscale(0.5);
+        }
+
+        .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, var(--black) 95%);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+
+        /* --- NAVIGATION --- */
+        .header-nav {
+            position: sticky;
+            top: 25px;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(25px);
+            border-radius: 100px;
+            padding: 10px 15px 10px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-color: var(--gold-muted);
+            transform: scale(0.98);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFF;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            z-index: 1101;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 5px; align-items: center; }
+        .nav-links > li { position: relative; }
+
+        .nav-link-item {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link-item:hover,
+        .nav-link-item.active { color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+        /* --- DROPDOWN --- */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #0F0F0F;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            min-width: 240px;
+            padding: 15px 0;
+            margin-top: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        @media (min-width: 769px) {
+            .nav-links li:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 25px;
+            color: #AAA;
+            text-decoration: none;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            padding-left: 30px;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1101;
+            padding: 10px;
+        }
+
+        .bar { width: 22px; height: 1.5px; background: var(--gold); transition: var(--transition); }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 100%; height: 100vh;
+                background: rgba(5, 5, 5, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+
+            .nav-links.active { right: 0; }
+            .nav-link-item { font-size: 1.1rem; padding: 15px; }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                margin-top: 0;
+                width: 100%;
+            }
+
+            .dropdown-menu.mobile-open { display: block; }
+            .dropdown-menu a { font-size: 0.9rem; text-align: center; color: var(--gold); }
+
+            .menu-toggle.active .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+            .menu-toggle.active .bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        }
+
+        /* --- FOUNDER HERO --- */
+        .founder-hero {
+            padding: 130px 0 40px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .founder-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 7vw, 4.2rem);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .founder-hero h1 span { color: var(--gold); }
+
+        .founder-hero p {
+            color: #BBB;
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            line-height: 1.8;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* --- PROFILE GRID --- */
+        .profile-section {
+            padding: 60px 0 80px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            margin-top: 40px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .profile-image-wrap {
+            position: relative;
+        }
+
+        .profile-image {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            filter: brightness(0.85) grayscale(0.15);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .profile-image-wrap:hover .profile-image {
+            filter: brightness(1) grayscale(0);
+            transform: scale(1.015);
+        }
+
+        .image-accent {
+            position: absolute;
+            bottom: -18px;
+            right: -18px;
+            width: 130px;
+            height: 130px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .image-caption {
+            margin-top: 26px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .profile-content .section-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 2.9rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .profile-role {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            padding-left: 18px;
+            border-left: 2px solid var(--gold);
+        }
+
+        .profile-content p {
+            color: #BBB;
+            line-height: 1.85;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .profile-content p strong { color: var(--soft-white); font-weight: 600; }
+
+        /* --- STATS STRIP --- */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: var(--dark-grey);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .stat-box i {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-text {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* --- QUOTE BLOCK --- */
+        .quote-block {
+            margin: 70px 0;
+            padding: 55px 40px;
+            background: linear-gradient(135deg, #0A0A0A 0%, #050505 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-block i.fa-quote-left {
+            color: var(--gold);
+            font-size: 1.6rem;
+            opacity: 0.6;
+            display: block;
+            margin-bottom: 24px;
+        }
+
+        .quote-block blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--soft-white);
+            max-width: 820px;
+            margin: 0 auto 26px;
+        }
+
+        .quote-block cite {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        /* --- VISION PILLARS --- */
+        .pillars-section {
+            padding: 20px 0 70px;
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 55px;
+        }
+
+        .section-tag-gold {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .section-title-main {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .section-title-main span { color: var(--gold); }
+
+        .section-header-center p {
+            color: #AAA;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .pillar-card {
+            background: var(--dark-grey);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 34px 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+        }
+
+        .pillar-card:hover::before { opacity: 1; }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .pillar-icon i {
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .pillar-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .pillar-card p {
+            font-size: 0.82rem;
+            color: #999;
+            line-height: 1.75;
+        }
+
+        /* --- SIGNATURE BANNER --- */
+        .signature-banner {
+            margin: 20px 0 70px;
+            padding: 50px 34px;
+            background: rgba(212, 175, 55, 0.03);
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .signature-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            font-weight: 900;
+            line-height: 1.45;
+            margin-bottom: 28px;
+        }
+
+        .signature-banner h3 span { color: var(--gold); display: block; }
+
+        .cta-button {
+            display: inline-block;
+            padding: 17px 45px;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            color: #555;
+            font-family: 'Space Mono';
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+            .profile-image-wrap {
+                max-width: 420px;
+                margin: 0 auto;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .founder-hero { padding: 100px 0 30px; }
+            .profile-section { padding: 40px 0 55px; }
+            .stats-strip {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .quote-block {
+                padding: 40px 24px;
+                margin: 50px 0;
+            }
+            .image-accent {
+                width: 90px;
+                height: 90px;
+                bottom: -12px;
+                right: -12px;
+            }
+            .signature-banner {
+                padding: 38px 22px;
+            }
+            .cta-button {
+                padding: 15px 32px;
+                font-size: 0.65rem;
+                letter-spacing: 2px;
+            }
+            footer { flex-direction: column; text-align: center; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-bg">
+    <img src="fh.jpeg" alt="Diplomacy">
+</div>
+
+<div class="container">
+    <header class="header-nav">
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="APA Logo" style="max-width: 100%; height: auto;">
+                </div>
+                <span>   ABUJA    PROTOCOL   ACADEMY</span>
+            </a>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <ul class="nav-links" id="nav-list">
+                <li><a href="index.html" class="nav-link-item">HOME</a></li>
+                <li><a href="about.html" class="nav-link-item">ABOUT</a></li>
+
+                <li class="has-dropdown">
+                    <a href="programs.html" class="nav-link-item" id="programs-toggle">
+                        PROGRAMS <i class="fas fa-chevron-down" style="font-size: 0.5rem;"></i>
+                    </a>
+                    <div class="dropdown-menu" id="programs-dropdown">
+                        <a href="Goverment.html">Government Solutions</a>
+                        <a href="Hospitality.html">Hospitality Elite</a>
+                        <a href="Crisis.html">Crisis Management</a>
+                        <a href="Executive.html">Executive Upskilling</a>
+                        <a href="YouthProtocol.html">Youth Protocol</a>
+                        <a href="CabinCrew.html">Cabin Crew Workshop</a>
+                    </div>
+                </li>
+                <li><a href="mission.html" class="nav-link-item">MISSION</a></li>
+                <li><a href="Apply.html" class="nav-link-item">HOW TO APPLY</a></li>
+                <li><a href="instructor.html" class="nav-link-item">INSTRUCTORS</a></li>
+                <li><a href="founder.html" class="nav-link-item active">FOUNDER</a></li>
+                <li><a href="contact.html" class="nav-link-item cta-nav">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========== FOUNDER HERO ========== -->
+    <section class="founder-hero">
+        <span class="hero-tag">✦ MEET THE FOUNDER ✦</span>
+        <h1>Earl Osaro <span>Onaiwu</span></h1>
+        <p>Founder, Abuja Protocol Academy &nbsp;|&nbsp; Founder, Red Carpet Protocol</p>
+    </section>
+
+    <!-- ========== PROFILE ========== -->
+    <section class="profile-section">
+        <div class="profile-grid">
+
+            <div class="profile-image-wrap">
+                <img src="fh.jpeg" alt="Earl Osaro Onaiwu — Founder, Abuja Protocol Academy" class="profile-image"
+                     onerror="this.style.display='none'; this.parentElement.querySelector('.image-fallback').style.display='flex';">
+                <div class="image-fallback" style="display:none; width:100%; aspect-ratio:4/5; align-items:center; justify-content:center; background:var(--dark-grey); border:1px solid rgba(212,175,55,0.2); border-radius:6px; font-family:'Playfair Display', serif; font-size:3rem; color:var(--gold); letter-spacing:2px;">
+                    EO
+                </div>
+                <div class="image-accent"></div>
+                <div class="image-caption">Earl Osaro Onaiwu // Founder</div>
+            </div>
+
+            <div class="profile-content">
+                <span class="section-tag">✦ THE MAN BEHIND THE ACADEMY ✦</span>
+                <h2 class="profile-name">A Legacy of<br>Professional Excellence.</h2>
+                <div class="profile-role">
+                    FOUNDER, ABUJA PROTOCOL ACADEMY<br>
+                    FOUNDER, RED CARPET PROTOCOL<br>
+                    FORMER DIRECTOR-GENERAL, NIGERIA GOVERNORS' FORUM
+                </div>
+
+                <p>With over <strong>20 years of professional experience</strong>, Earl Osaro Onaiwu is an entrepreneur, reputation management professional and institutional leader with a wealth of experience in business, strategic engagement and leadership.</p>
+
+                <p>He is the Founder of <strong>Red Carpet Protocol</strong>, a reputation management company, and a former <strong>Director-General of the Nigeria Governors' Forum</strong>.</p>
+
+                <p>Driven by his passion for professionalism, excellence and human development, he founded Abuja Protocol Academy (APA) with a vision to make protocol, etiquette, VIP management and specialised professional training accessible to everyone.</p>
+
+                <p>His vision is simple: <strong>to create an institution where individuals, regardless of their background, can learn, develop valuable skills, build confidence and access opportunities for personal and professional growth.</strong></p>
+
+                <p>He believes that excellence should not be exclusive, knowledge should empower everyone, and opportunities should be created for people to become better versions of themselves.</p>
+
+                <div class="stats-strip">
+                    <div class="stat-box">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span class="stat-num">20+</span>
+                        <span class="stat-text">Years of Professional Experience</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-star"></i>
+                        <span class="stat-num">2</span>
+                        <span class="stat-text">Institutions Founded</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-landmark"></i>
+                        <span class="stat-num">1</span>
+                        <span class="stat-text">Former DG, Nigeria Governors' Forum</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== QUOTE ========== -->
+    <div class="quote-block">
+        <i class="fas fa-quote-left"></i>
+        <blockquote>Excellence should not be exclusive. Knowledge should empower everyone, and opportunities should be created for people to become better versions of themselves.</blockquote>
+        <cite>— Earl Osaro Onaiwu, Founder</cite>
+    </div>
+
+    <!-- ========== VISION PILLARS ========== -->
+    <section class="pillars-section">
+        <div class="section-header-center">
+            <span class="section-tag-gold">✦ THE FOUNDER'S VISION ✦</span>
+            <h2 class="section-title-main">Three <span>Convictions</span> That Built APA.</h2>
+            <p>Every programme, every curriculum and every classroom at the Abuja Protocol Academy is shaped by these three foundational beliefs.</p>
+        </div>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-gem"></i></div>
+                <h3>Excellence Should Not Be Exclusive</h3>
+                <p>Refined conduct, polished presence and diplomatic skill should never be reserved for a privileged few. APA exists to place world-class protocol training within reach of every ambitious Nigerian.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-book-open-reader"></i></div>
+                <h3>Knowledge Should Empower Everyone</h3>
+                <p>Learning must be practical, transformational and immediately applicable. We teach the real mechanics of protocol — the details that build authority, trust and influence in high-stakes rooms.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Opportunities Should Be Created</h3>
+                <p>From youth to executives, from government to hospitality, our graduates leave equipped with credentials, confidence and connections that open doors — and the courage to walk through them.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIGNATURE BANNER ========== -->
+    <div class="signature-banner">
+        <h3>
+            Abuja Protocol Academy
+            <span>Refining Excellence. Building Confidence. Creating Opportunities.</span>
+        </h3>
+        <a href="Apply.html" class="cta-button">✦  ENROLL NOW  ✦</a>
+    </div>
+
+    <footer>
+        <div>© 2026 ABUJA PROTOCOL ACADEMY</div>
+        <div style="color: var(--gold)">APA-2026 // DIPLOMATIC CORE</div>
+    </footer>
+</div>
+
+<script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-list');
+    const programsToggle = document.getElementById('programs-toggle');
+    const programsDropdown = document.getElementById('programs-dropdown');
+
+    // Sticky Scroll
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+    });
+
+    // Mobile Menu Toggle
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    });
+
+    // Programs Dropdown Logic (Mobile vs Desktop)
+    programsToggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+            e.preventDefault();
+            programsDropdown.classList.toggle('mobile-open');
+        }
+    });
+
+    // Close menu when clicking link
+    document.querySelectorAll('.nav-links a:not(#programs-toggle)').forEach(link => {
+        link.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+            programsDropdown.classList.remove('mobile-open');
+        });
+    });
+</script>
+
+</body>
+</html>
